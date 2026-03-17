@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rane Valuers — Chartered Engineers & Surveyors | Mumbai</title>
+  <meta name="description" content="Government-approved property valuation, surveying & consultancy services in Mumbai. 10+ years of trusted expertise by certified chartered engineers." />
+  <meta name="keywords" content="property valuation mumbai, chartered engineers, land surveying, building inspection, bank valuation report, Rane Valuers" />
+  <meta name="author" content="Rane Valuers Chartered Engineers & Surveyors" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <link rel="stylesheet" href="https://unpkg.com/lucide-static@latest/font/lucide.css" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="enhancements.css" />
+</head>
+<body>
+
+  <!-- ========== SCROLL PROGRESS BAR ========== -->
+  <div class="scroll-progress"></div>
+
+  <!-- ========== NOISE TEXTURE OVERLAY ========== -->
+  <div class="noise-overlay"></div>
+
+  <!-- ========== LOADING SCREEN ========== -->
+  <div class="loader-screen" id="loader">
+    <div class="loader-logo">RANE VALUERS</div>
+    <div class="loader-bar-container">
+      <div class="loader-bar" id="loaderBar"></div>
+    </div>
+  </div>
+
+  <!-- ========== CURSOR GLOW ========== -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- ========== PARTICLES ========== -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="nav-brand">
+      <div class="nav-brand-icon">RV</div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Rane Valuers</span>
+        <span class="nav-brand-sub">Chartered Engineers & Surveyors</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#trust">Trust</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#contact" class="nav-cta">Get Valuation</a></li>
+    </ul>
+
+    <div class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="images/mumbai-skyline.png" alt="Mumbai Skyline at Night" />
+      <div class="hero-bg-overlay"></div>
+    </div>
+
+    <canvas class="hero-canvas" id="heroCanvas"></canvas>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Government Approved Valuers
+      </div>
+
+      <h1 class="hero-title">
+        Accurate <span class="gold">Property Valuation.</span><br />
+        Trusted <span class="blue">Engineering</span> Expertise.
+      </h1>
+
+      <p class="hero-subtitle">
+        Government-approved valuation, surveying & consultancy services with
+        <strong>10+ years</strong> of expertise across Mumbai's commercial &amp; residential sectors.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary" id="ctaValuation">
+          <i class="fa-solid fa-file-lines"></i>
+          Get Valuation Report
+        </a>
+        <a href="#contact" class="btn-secondary" id="ctaConsultation">
+          <i class="fa-solid fa-calendar-check"></i>
+          Book Consultation
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-target="10">0</div>
+          <div class="hero-stat-label">Years Experience</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-target="500">0</div>
+          <div class="hero-stat-label">Projects Completed</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-target="100">0</div>
+          <div class="hero-stat-label">Client Satisfaction %</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-target="4.8" data-decimal="true">0</div>
+          <div class="hero-stat-label">Google Rating</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DIVIDER ========== -->
+  <div class="section-divider"></div>
+
+  <!-- ========== ABOUT SECTION ========== -->
+  <section class="section about" id="about">
+    <!-- Floating Orbs -->
+    <div class="floating-orb orb-gold" style="width:300px;height:300px;top:-80px;right:-60px;"></div>
+    <div class="floating-orb orb-blue" style="width:250px;height:250px;bottom:-50px;left:-80px;animation-delay:3s;"></div>
+    <!-- Orbital Ring -->
+    <div class="orbital-ring" style="width:200px;height:200px;top:40px;right:80px;"></div>
+    <div class="reveal">
+      <div class="section-tag"><i class="fa-solid fa-building-columns"></i> About Us</div>
+      <h2 class="section-title">
+        Mumbai's Most <span class="accent">Trusted</span><br />Valuation Experts
+      </h2>
+      <p class="section-subtitle">
+        With over a decade of experience, we deliver precise, certified property valuations
+        trusted by banks, courts, and government bodies.
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-visual reveal-left">
+        <canvas class="about-3d-canvas" id="aboutCanvas"></canvas>
+      </div>
+
+      <div class="about-content reveal-right">
+        <p class="about-text">
+          <strong>Rane Valuers Chartered Engineers & Surveyors</strong> is a premier
+          valuation firm headquartered in Mumbai's Andheri East. We specialize in delivering
+          accurate, government-approved property assessments for residential, commercial, and
+          industrial assets. Our team of certified chartered engineers combines cutting-edge
+          technology with decades of field expertise to provide valuations that stand up to the
+          highest scrutiny.
+        </p>
+
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="about-feature-icon"><i class="fa-solid fa-certificate"></i></div>
+            <div>
+              <div class="about-feature-title">Certified Engineers</div>
+              <div class="about-feature-desc">Government-approved chartered engineers & surveyors</div>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon"><i class="fa-solid fa-clock"></i></div>
+            <div>
+              <div class="about-feature-title">24/7 Service</div>
+              <div class="about-feature-desc">Round-the-clock support for urgent valuations</div>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon"><i class="fa-solid fa-coins"></i></div>
+            <div>
+              <div class="about-feature-title">Transparent Pricing</div>
+              <div class="about-feature-desc">No hidden fees — clear, upfront pricing</div>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon"><i class="fa-solid fa-star"></i></div>
+            <div>
+              <div class="about-feature-title">4.8 ⭐ Rating</div>
+              <div class="about-feature-desc">Top-rated firm with exceptional client satisfaction</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DIVIDER ========== -->
+  <div class="section-divider"></div>
+
+  <!-- ========== WHY CHOOSE US SECTION ========== -->
+  <section class="section why-choose" id="why-choose">
+    <div class="gradient-mesh"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+    <div class="reveal" style="text-align: center;">
+      <div class="section-tag"><i class="fa-solid fa-gem"></i> Why Choose Us</div>
+      <h2 class="section-title" style="max-width: 600px; margin-left: auto; margin-right: auto;">
+        What Sets Us <span class="accent">Apart</span>
+      </h2>
+      <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">
+        Discover why leading institutions and property owners trust Rane Valuers.
+      </p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon-wrap">
+          <div class="why-icon-ring"></div>
+          <div class="why-icon-inner"><i class="fa-solid fa-award"></i></div>
+        </div>
+        <div class="why-title">Government Approved</div>
+        <div class="why-desc">Registered with the Government of India as approved valuers with full legal authority.</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon-wrap">
+          <div class="why-icon-ring" style="animation-delay: -3s;"></div>
+          <div class="why-icon-inner"><i class="fa-solid fa-microscope"></i></div>
+        </div>
+        <div class="why-title">Scientific Methods</div>
+        <div class="why-desc">Using advanced GPS, drone surveying, and AI-assisted analysis for unmatched accuracy.</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon-wrap">
+          <div class="why-icon-ring" style="animation-delay: -5s;"></div>
+          <div class="why-icon-inner"><i class="fa-solid fa-handshake"></i></div>
+        </div>
+        <div class="why-title">Bank Empanelled</div>
+        <div class="why-desc">Empanelled with 20+ major banks including SBI, HDFC, ICICI, and Axis Bank.</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon-wrap">
+          <div class="why-icon-ring" style="animation-delay: -2s;"></div>
+          <div class="why-icon-inner"><i class="fa-solid fa-bolt"></i></div>
+        </div>
+        <div class="why-title">Fast Turnaround</div>
+        <div class="why-desc">Express reports in just 48 hours for urgent valuation requirements.</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon-wrap">
+          <div class="why-icon-ring" style="animation-delay: -4s;"></div>
+          <div class="why-icon-inner"><i class="fa-solid fa-shield-halved"></i></div>
+        </div>
+        <div class="why-title">Legal Compliance</div>
+        <div class="why-desc">Full compliance with RERA, NCLT, and all regulatory frameworks across India.</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon-wrap">
+          <div class="why-icon-ring" style="animation-delay: -6s;"></div>
+          <div class="why-icon-inner"><i class="fa-solid fa-headset"></i></div>
+        </div>
+        <div class="why-title">Dedicated Support</div>
+        <div class="why-desc">Personal account manager assigned for every project with 24/7 emergency service.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DIVIDER ========== -->
+  <div class="section-divider"></div>
+
+  <!-- ========== SERVICES SECTION ========== -->
+  <section class="section services" id="services">
+    <div class="floating-orb orb-blue" style="width:350px;height:350px;top:-100px;left:-100px;animation-delay:2s;"></div>
+    <div class="reveal" style="text-align: center;">
+      <div class="section-tag"><i class="fa-solid fa-briefcase"></i> Our Services</div>
+      <h2 class="section-title" style="max-width: 600px; margin-left: auto; margin-right: auto;">
+        Comprehensive <span class="accent">Valuation</span><br />& Engineering Services
+      </h2>
+      <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">
+        From property valuation to structural inspection, we provide end-to-end
+        professional services for every real estate need.
+      </p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-building"></i></div>
+        <h3 class="service-title">Property Valuation</h3>
+        <p class="service-desc">
+          Comprehensive property valuation reports for residential, commercial,
+          and industrial properties. Bank & court approved.
+        </p>
+        <a href="#contact" class="service-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+        <h3 class="service-title">Land Surveying</h3>
+        <p class="service-desc">
+          Precision land surveying using advanced instruments. Boundary marking,
+          topographic surveys, and GPS mapping services.
+        </p>
+        <a href="#contact" class="service-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-helmet-safety"></i></div>
+        <h3 class="service-title">Building Inspection</h3>
+        <p class="service-desc">
+          Structural integrity assessments, safety audits, and compliance
+          checks for buildings of all types and ages.
+        </p>
+        <a href="#contact" class="service-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-file-contract"></i></div>
+        <h3 class="service-title">Legal & Bank Reports</h3>
+        <p class="service-desc">
+          Valuation reports accepted by all major banks, NCLT, courts, and
+          government agencies across Maharashtra.
+        </p>
+        <a href="#contact" class="service-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-city"></i></div>
+        <h3 class="service-title">Commercial Projects</h3>
+        <p class="service-desc">
+          Specialized valuations for commercial complexes, malls, offices,
+          and large-scale development projects.
+        </p>
+        <a href="#contact" class="service-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+        <h3 class="service-title">Consultancy Services</h3>
+        <p class="service-desc">
+          Expert advisory for property acquisitions, insurance claims,
+          dispute resolution, and investment decisions.
+        </p>
+        <a href="#contact" class="service-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DIVIDER ========== -->
+  <div class="section-divider"></div>
+
+  <!-- ========== PROCESS / HOW WE WORK ========== -->
+  <section class="section process" id="process">
+    <div class="gradient-mesh"><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+    <div class="reveal" style="text-align: center;">
+      <div class="section-tag"><i class="fa-solid fa-timeline"></i> How We Work</div>
+      <h2 class="section-title" style="max-width: 600px; margin-left: auto; margin-right: auto;">
+        Our <span class="accent">Process</span>
+      </h2>
+      <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">
+        A simple, transparent 4-step process from enquiry to delivery.
+      </p>
+    </div>
+    <div class="process-timeline">
+      <div class="process-step reveal">
+        <div class="process-number">1</div>
+        <span class="process-icon"><i class="fa-solid fa-phone-volume"></i></span>
+        <div class="process-title">Enquiry</div>
+        <div class="process-desc">Contact us via phone, email, or the website form with your property details.</div>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-number">2</div>
+        <span class="process-icon"><i class="fa-solid fa-magnifying-glass-location"></i></span>
+        <div class="process-title">Site Inspection</div>
+        <div class="process-desc">Our certified engineers visit the property for a thorough physical inspection.</div>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-number">3</div>
+        <span class="process-icon"><i class="fa-solid fa-chart-line"></i></span>
+        <div class="process-title">Analysis & Report</div>
+        <div class="process-desc">We analyze market data, legal aspects, and prepare a comprehensive valuation report.</div>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-number">4</div>
+        <span class="process-icon"><i class="fa-solid fa-file-circle-check"></i></span>
+        <div class="process-title">Delivery</div>
+        <div class="process-desc">Receive your certified, bank-approved valuation report within 3-5 business days.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DIVIDER ========== -->
+  <div class="section-divider"></div>
+
+  <!-- ========== VALUATION DASHBOARD ========== -->
+  <section class="section dashboard" id="dashboard">
+    <div class="floating-orb orb-gold" style="width:300px;height:300px;bottom:-80px;right:-60px;animation-delay:4s;"></div>
+    <div class="reveal" style="text-align: center;">
+      <div class="section-tag"><i class="fa-solid fa-chart-column"></i> Valuation Dashboard</div>
+      <h2 class="section-title" style="max-width: 650px; margin-left: auto; margin-right: auto;">
+        Interactive <span class="accent">Analytics</span> Overview
+      </h2>
+      <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">
+        Real-time insights into property market trends and our valuation portfolio.
+      </p>
+    </div>
+    <div class="dashboard-grid">
+      <div class="dashboard-canvas-wrap reveal-left">
+        <canvas id="dashboardCanvas"></canvas>
+      </div>
+      <div class="dashboard-metrics reveal-right">
+        <div class="metric-card">
+          <div class="metric-icon">📈</div>
+          <div style="flex:1;">
+            <div class="metric-value">₹2.4 Cr</div>
+            <div class="metric-label">Avg. Property Value Assessed</div>
+            <div class="metric-bar"><div class="metric-bar-fill" data-width="82%"></div></div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">🏘️</div>
+          <div style="flex:1;">
+            <div class="metric-value">500+</div>
+            <div class="metric-label">Properties Valued This Year</div>
+            <div class="metric-bar"><div class="metric-bar-fill" data-width="95%"></div></div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">📊</div>
+          <div style="flex:1;">
+            <div class="metric-value">98.5%</div>
+            <div class="metric-label">Report Acceptance Rate</div>
+            <div class="metric-bar"><div class="metric-bar-fill" data-width="98%"></div></div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">⏱️</div>
+          <div style="flex:1;">
+            <div class="metric-value">3.2 Days</div>
+            <div class="metric-label">Average Delivery Time</div>
+            <div class="metric-bar"><div class="metric-bar-fill" data-width="75%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DIVIDER ========== -->
+  <div class="section-divider"></div>
+
+  <!-- ========== TRUST / STATS SECTION ========== -->
+  <section class="section trust" id="trust">
+    <div class="reveal" style="text-align: center;">
+      <div class="section-tag"><i class="fa-solid fa-shield-halved"></i> Trust & Track Record</div>
+      <h2 class="section-title" style="max-width: 600px; margin-left: auto; margin-right: auto;">
+        Numbers That Speak <span class="accent">Volumes</span>
+      </h2>
+      <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">
+        Our track record of excellence and client satisfaction over the years.
+      </p>
+    </div>
+
+    <div class="trust-grid">
+      <div class="trust-card reveal">
+        <span class="trust-icon">🏗️</span>
+        <div class="trust-number" data-target="500" data-suffix="+">0</div>
+        <div class="trust-label">Projects Completed</div>
+      </div>
+      <div class="trust-card reveal">
+        <span class="trust-icon">⭐</span>
+        <div class="trust-number" data-target="4.8" data-decimal="true">0</div>
+        <div class="trust-label">Client Rating</div>
+      </div>
+      <div class="trust-card reveal">
+        <span class="trust-icon">💯</span>
+        <div class="trust-number" data-target="100" data-suffix="%">0</div>
+        <div class="trust-label">Client Satisfaction</div>
+      </div>
+      <div class="trust-card reveal">
+        <span class="trust-icon">🤝</span>
+        <div class="trust-number" data-target="10" data-suffix="+">0</div>
+        <div class="trust-label">Years of Experience</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DIVIDER ========== -->
+  <div class="section-divider"></div>
+
+  <!-- ========== BANK PARTNERS MARQUEE ========== -->
+  <section class="partners">
+    <div class="partners-label">Trusted By Leading Banks & Institutions</div>
+    <div class="marquee-wrapper">
+      <div class="marquee-track">
+        <div class="partner-item"><div class="partner-icon"><i class="fa-solid fa-building-columns"></i></div><span class="partner-name">State Bank of India</span></div>
+        <div class="partner-item"><div class="partner-icon"><i class="fa-solid fa-building-columns"></i></div><span class="partner-name">HDFC Bank</span></div>
+        <div class="partner-item"><div class="partner-icon"><i class="fa-solid fa-building-columns"></i></div><span class="partner-name">ICICI Bank</span></div>
+        <div class="partner-item"><div class="partner-icon"><i class="fa-solid fa-building-columns"></i></div><span class="partner-name">Axis Bank</span></div>
+        <div class="partner-item"><div class="partner-icon"><i class="fa-solid fa-building-columns"></i></div><span class="partner-name">Kotak Mahindra</span></div>
+        <div class="partner-item"><div class="partner-icon"><i class="fa-solid fa-building-columns"></i></div><span class="partner-name">Punjab National Bank</span></div>
+        <div class="partner-item"><div class="partner-icon"><i class="fa-solid fa-building-columns"></i></div><span class="partner-name">Bank of Baroda</span></div>
+        <div class="partner-item"><div class="partner-icon"><i class="fa-solid fa-landmark"></i></div><span class="partner-name">LIC Housing</span></div>
+        <div class="partner-item"><div class="partner-icon"><i class="fa-solid fa-gavel"></i></div><span class="partner-name">NCLT</span></div>
+        <div class="partner-item"><div class="partner-icon"><i class="fa-solid fa-scale-balanced"></i></div><span class="partner-name">Bombay High Court</span></div>
+        <!-- Duplicate for seamless scroll -->
+        <div class="partner-item"><div class="partner-icon"><i class="fa-solid fa-building-columns"></i></div><span class="partner-name">State Bank of India</span></div>
+        <div class="partner-item"><div class="partner-icon"><i class="fa-solid fa-building-columns"></i></div><span class="partner-name">HDFC Bank</span></div>
+        <div class="partner-item"><div class="partner-icon"><i class="fa-solid fa-building-columns"></i></div><span class="partner-name">ICICI Bank</span></div>
+        <div class="partner-item"><div class="partner-icon"><i class="fa-solid fa-building-columns"></i></div><span class="partner-name">Axis Bank</span></div>
+        <div class="partner-item"><div class="partner-icon"><i class="fa-solid fa-building-columns"></i></div><span class="partner-name">Kotak Mahindra</span></div>
+        <div class="partner-item"><div class="partner-icon"><i class="fa-solid fa-building-columns"></i></div><span class="partner-name">Punjab National Bank</span></div>
+        <div class="partner-item"><div class="partner-icon"><i class="fa-solid fa-building-columns"></i></div><span class="partner-name">Bank of Baroda</span></div>
+        <div class="partner-item"><div class="partner-icon"><i class="fa-solid fa-landmark"></i></div><span class="partner-name">LIC Housing</span></div>
+        <div class="partner-item"><div class="partner-icon"><i class="fa-solid fa-gavel"></i></div><span class="partner-name">NCLT</span></div>
+        <div class="partner-item"><div class="partner-icon"><i class="fa-solid fa-scale-balanced"></i></div><span class="partner-name">Bombay High Court</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DIVIDER ========== -->
+  <div class="section-divider"></div>
+
+  <!-- ========== REVIEWS SECTION ========== -->
+  <section class="section reviews" id="reviews">
+    <div class="floating-orb orb-gold" style="width:280px;height:280px;top:-60px;left:-80px;animation-delay:5s;"></div>
+    <div class="reveal">
+      <div class="section-tag"><i class="fa-solid fa-quote-left"></i> Client Testimonials</div>
+      <h2 class="section-title">
+        What Our <span class="accent">Clients</span> Say
+      </h2>
+      <p class="section-subtitle">
+        Trusted by hundreds of clients, banks, and legal institutions across Mumbai.
+      </p>
+    </div>
+
+    <div class="reviews-slider">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-quote">"</div>
+        <p class="review-text">
+          Rane Valuers provided an incredibly detailed and accurate valuation report for our
+          commercial property in Andheri. Their professionalism and speed exceeded expectations.
+          The bank accepted the report immediately.
+        </p>
+        <div class="review-author">
+          <div class="review-avatar">RP</div>
+          <div class="review-author-info">
+            <div class="review-author-name">Rajesh Patel</div>
+            <div class="review-author-role">Property Developer, Mumbai</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-quote">"</div>
+        <p class="review-text">
+          Outstanding service! They handled our insurance claim valuation with utmost precision.
+          The team was responsive, knowledgeable, and delivered the report well before the
+          deadline. Highly recommended!
+        </p>
+        <div class="review-author">
+          <div class="review-avatar">SM</div>
+          <div class="review-author-info">
+            <div class="review-author-name">Sunita Menon</div>
+            <div class="review-author-role">Insurance Consultant</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-quote">"</div>
+        <p class="review-text">
+          We've been working with Rane Valuers for over 5 years for our bank's property
+          assessments. Their consistency, reliability, and technical expertise make them
+          our go-to valuation partner.
+        </p>
+        <div class="review-author">
+          <div class="review-avatar">AK</div>
+          <div class="review-author-info">
+            <div class="review-author-name">Anil Kulkarni</div>
+            <div class="review-author-role">Branch Manager, HDFC Bank</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-quote">"</div>
+        <p class="review-text">
+          Exceptional quality of work for our residential project valuation. The team conducted
+          a thorough inspection and the report was comprehensive, well-structured, and accepted
+          without any revisions by the court.
+        </p>
+        <div class="review-author">
+          <div class="review-avatar">ND</div>
+          <div class="review-author-info">
+            <div class="review-author-name">Neha Deshmukh</div>
+            <div class="review-author-role">Legal Advisor</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-quote">"</div>
+        <p class="review-text">
+          Professional, punctual, and precise. Rane Valuers did a complete land survey for our
+          industrial plot in Thane. Their GPS mapping and documentation were world-class. Will
+          definitely use again.
+        </p>
+        <div class="review-author">
+          <div class="review-avatar">VS</div>
+          <div class="review-author-info">
+            <div class="review-author-name">Vikram Shah</div>
+            <div class="review-author-role">Industrialist, Thane</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LOCATION SECTION ========== -->
+  <section class="section location" id="location">
+    <div class="reveal">
+      <div class="section-tag"><i class="fa-solid fa-location-dot"></i> Our Office</div>
+      <h2 class="section-title">
+        Find Us in <span class="accent">Mumbai</span>
+      </h2>
+      <p class="section-subtitle">
+        Visit our headquarters in Andheri East or reach out to us anytime.
+      </p>
+    </div>
+
+    <div class="location-grid">
+      <div class="location-map reveal-left">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.888!2d72.8500!3d19.1136!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c9b888a55555%3A0x1234567890abcdef!2sAndheri%20East%2C%20Mumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Rane Valuers Office Location"
+        ></iframe>
+      </div>
+
+      <div class="location-info reveal-right">
+        <div class="location-card">
+          <div class="location-card-icon"><i class="fa-solid fa-building"></i></div>
+          <div>
+            <div class="location-card-title">Head Office</div>
+            <div class="location-card-text">
+              Rane Valuers Chartered Engineers & Surveyors<br />
+              Andheri East, Mumbai — 400069<br />
+              Maharashtra, India
+            </div>
+          </div>
+        </div>
+
+        <div class="location-card">
+          <div class="location-card-icon"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <div class="location-card-title">Phone</div>
+            <div class="location-card-text">
+              <a href="tel:+919876543210">+91 98765 43210</a><br />
+              <a href="tel:+912228123456">+91 22 2812 3456</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="location-card">
+          <div class="location-card-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <div class="location-card-title">Email</div>
+            <div class="location-card-text">
+              <a href="mailto:info@ranevaluers.com">info@ranevaluers.com</a><br />
+              <a href="mailto:valuations@ranevaluers.com">valuations@ranevaluers.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="location-card">
+          <div class="location-card-icon"><i class="fa-solid fa-globe"></i></div>
+          <div>
+            <div class="location-card-title">Website</div>
+            <div class="location-card-text">
+              <a href="https://www.ranevaluers.com" target="_blank">www.ranevaluers.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT SECTION ========== -->
+  <section class="section contact" id="contact">
+    <div class="reveal" style="text-align: center;">
+      <div class="section-tag"><i class="fa-solid fa-paper-plane"></i> Contact Us</div>
+      <h2 class="section-title" style="max-width: 600px; margin-left: auto; margin-right: auto;">
+        Get Your <span class="accent">Valuation</span><br />Report Today
+      </h2>
+      <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">
+        Fill out the form below and our team will get back to you within 24 hours.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-form-card reveal-left">
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label class="form-label" for="fullName">Full Name</label>
+            <input class="form-input" type="text" id="fullName" placeholder="Enter your full name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="emailAddr">Email Address</label>
+            <input class="form-input" type="email" id="emailAddr" placeholder="Enter your email address" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="phoneNum">Phone Number</label>
+            <input class="form-input" type="tel" id="phoneNum" placeholder="+91 XXXXX XXXXX" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="serviceType">Service Required</label>
+            <select class="form-input" id="serviceType" required>
+              <option value="">Select a service</option>
+              <option value="property-valuation">Property Valuation</option>
+              <option value="land-surveying">Land Surveying</option>
+              <option value="building-inspection">Building Inspection</option>
+              <option value="legal-bank-reports">Legal & Bank Reports</option>
+              <option value="commercial-projects">Commercial Projects</option>
+              <option value="consultancy">Consultancy Services</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message">Message</label>
+            <textarea class="form-textarea" id="message" placeholder="Describe your property and valuation needs..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <i class="fa-solid fa-paper-plane"></i>&nbsp;&nbsp;Send Enquiry
+          </button>
+        </form>
+      </div>
+
+      <div class="contact-info-side reveal-right">
+        <div class="contact-info-card">
+          <h4><i class="fa-solid fa-clock" style="color: var(--gold-primary); margin-right: 10px;"></i>Business Hours</h4>
+          <p>Monday — Saturday: 9:00 AM – 7:00 PM<br />Sunday: By Appointment Only<br />Emergency: 24/7 Available</p>
+        </div>
+
+        <div class="contact-info-card">
+          <h4><i class="fa-solid fa-bolt" style="color: var(--gold-primary); margin-right: 10px;"></i>Quick Turnaround</h4>
+          <p>Standard reports in <strong style="color: var(--gold-primary);">3-5 business days</strong>.<br />Express service available for urgent requirements. Contact us for priority scheduling.</p>
+        </div>
+
+        <div class="contact-info-card">
+          <h4><i class="fa-solid fa-shield-halved" style="color: var(--gold-primary); margin-right: 10px;"></i>Certifications</h4>
+          <p>• Government Approved Valuer<br />• Member — Institution of Valuers<br />• Registered Chartered Engineer<br />• RICS Certified (International)</p>
+        </div>
+
+        <div class="contact-info-card">
+          <h4><i class="fa-solid fa-building-columns" style="color: var(--gold-primary); margin-right: 10px;"></i>Bank Approvals</h4>
+          <p>Reports accepted by SBI, HDFC, ICICI, Axis Bank, Kotak Mahindra, PNB, Bank of Baroda, and 20+ other banks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" id="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Rane Valuers</div>
+        <div class="footer-brand-sub">Chartered Engineers & Surveyors</div>
+        <p class="footer-brand-desc">
+          Government-approved property valuation and surveying services in Mumbai.
+          Trusted by banks, courts, and institutions since 2014.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#trust">Trust</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Property Valuation</a></li>
+          <li><a href="#services">Land Surveying</a></li>
+          <li><a href="#services">Building Inspection</a></li>
+          <li><a href="#services">Legal Reports</a></li>
+          <li><a href="#services">Consultancy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Reach Us</h4>
+        <ul>
+          <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+          <li><a href="mailto:info@ranevaluers.com">info@ranevaluers.com</a></li>
+          <li><a href="#location">Andheri East, Mumbai</a></li>
+          <li><a href="https://www.ranevaluers.com" target="_blank">www.ranevaluers.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">
+        &copy; 2026 Rane Valuers Chartered Engineers & Surveyors. All Rights Reserved.
+      </div>
+      <div class="footer-socials">
+        <a href="#" class="footer-social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="footer-social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" class="footer-social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="footer-social-link" aria-label="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== WHATSAPP FLOATING ========== -->
+  <a href="https://wa.me/919876543210?text=Hello%2C%20I%20need%20a%20property%20valuation%20report."
+     class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- ========== BACK TO TOP ========== -->
+  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script src="main.js"></script>
+  <script src="enhancements.js"></script>
+</body>
+</html>
